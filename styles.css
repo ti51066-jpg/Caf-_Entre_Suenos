@@ -1,0 +1,480 @@
+:root {
+    --cafe-oscuro: #4a2c2a;
+    --cafe: #7b4f39;
+    --latte: #d9bda3;
+    --beige: #f7f2e7;
+}
+
+body {
+    margin: 0;
+    background-color: var(--beige);
+    font-family: Arial, sans-serif;
+    color: var(--cafe-oscuro);
+}
+
+header {
+    background-color: var(--beige); 
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1000;
+}
+
+header {
+    animation: fadeDown 1s ease-in-out;
+}
+
+@keyframes fadeDown {
+    0% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+
+
+nav {
+    background-color: var(--latte);
+    padding: 0.5rem 0;
+}
+
+nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: var(--cafe-oscuro);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--cafe);
+}
+
+section {
+    padding: 40px 20px;
+    border-bottom: 1px solid var(--latte);
+}
+
+/* ---- TODAS LAS SECCIONES EN TARJETAS ---- */
+
+#cafes,
+#frapes,
+#chocolate,
+#postres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* ---- TARJETAS UNIFORMES ---- */
+
+.cafe-item,
+.menu-item {
+    background-color: white;
+    width: 250px;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    border: 2px solid var(--latte);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cafe-item img,
+.menu-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 3px solid var(--cafe);
+}
+
+.cafe-item:hover,
+.menu-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* ---- TEXTO DE TARJETAS ---- */
+
+.texto-cafe h3 {
+    margin: 10px 0 0 0;
+    color: var(--cafe);
+    font-size: 1.3rem;
+}
+
+.texto-cafe p {
+    margin: 5px 0 0 0;
+}
+
+.form-registro {
+    max-width: 450px;
+    margin: 0 auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid var(--latte);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-registro label {
+    font-weight: bold;
+    color: var(--cafe);
+}
+
+.form-registro input,
+.form-registro select,
+.form-registro textarea {
+    padding: 10px;
+    border: 2px solid var(--latte);
+    border-radius: 8px;
+    outline: none;
+    font-size: 1rem;
+}
+
+.form-registro input:focus,
+.form-registro select:focus,
+.form-registro textarea:focus {
+    border-color: var(--cafe);
+}
+
+.form-registro textarea {
+    height: 100px;
+    resize: none;
+}
+
+.btn-enviar {
+    background-color: var(--cafe);
+    color: white;
+    padding: 12px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-enviar:hover {
+    background-color: var(--cafe-oscuro);
+}
+
+.author-container {
+    max-width: 700px;
+    margin: 60px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid #d9bda3;
+    text-align: center;
+}
+
+/* Foto del autor */
+.author-container img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #7b4f39;
+    margin-bottom: 20px;
+}
+
+/* Título */
+.author-container h2 {
+    color: #7b4f39;
+}
+
+/* Descripción */
+.author-container p {
+    color: #4a2c2a;
+    font-size: 1.1rem;
+}
+
+
+/* ===== Header y Footer ===== */
+header h1 {
+    text-align: center;
+    margin-top: 20px;
+    color: #7b4f39;
+    font-family: serif;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 15px 0;
+    color: #4a2c2a;
+    font-size: 0.9rem;
+}
+
+.mySwiper {
+    width: 100%;
+    max-width: 900px;
+    height: 350px;
+    margin: 40px auto;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 3px solid var(--cafe);
+    position: relative;
+    z-index: 1;
+}
+
+.mySwiper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* antes decía cover */
+    background: #ffffff; /* evita bordes feos */
+}
+
+/* Color de flechas y paginación */
+.swiper-button-next,
+.swiper-button-prev {
+    color: var(--cafe-oscuro);
+}
+
+.swiper-pagination-bullet {
+    background: var(--cafe);
+}
+
+#promociones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Cada promoción será una tarjeta igual que las otras */
+.promo-item {
+    background-color: white;
+    width: 250px;
+    padding: 15px;
+    text-align: center;
+    border-radius: 10px;
+    border: 2px solid var(--latte);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Si luego quieres poner imagen, se verá igual */
+.promo-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 3px solid var(--cafe);
+}
+
+/* Efecto hover igual */
+.promo-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Texto */
+.promo-item h3 {
+    color: var(--cafe);
+    margin-top: 10px;
+}
+
+.promo-item ul {
+    padding-left: 18px;
+    text-align: left;
+}
+
+.promo-item p {
+    margin-top: 10px;
+    font-weight: bold;
+    color: var(--cafe-oscuro);
+}
+
+
+.titulo-seccion {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #5a3e2b; 
+    font-weight: bold;
+}
+
+/* Contenedor general */
+.promos-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Tarjetas base */
+.promo-card,
+.card-promo {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover */
+.promo-card:hover,
+.card-promo:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* Títulos de tarjeta */
+.promo-card h3,
+.card-promo h3 {
+    font-size: 20px;
+    color: #5a3e2b;
+    margin-bottom: 10px;
+}
+
+/* Párrafos */
+.promo-card p,
+.card-promo p {
+    font-size: 16px;
+    color: #444;
+}
+
+/* Lista dentro de las tarjetas */
+.card-promo ul {
+    text-align: left;
+    margin: 10px auto;
+    padding-left: 20px;
+    color: #555;
+}
+
+.card-promo ul li {
+    margin-bottom: 5px;
+}
+
+
+.precio {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #d47b45;
+}
+
+.promo-card .precio,
+.card-promo .precio {
+    color: #d47b45 !important;
+}
+
+
+nav ul li a {
+    position: relative;
+}
+
+nav ul li a::after{
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background: #c49a6c;
+    transition: 0.3s;
+}
+
+nav ul li a:hover::after{
+    width: 100%;
+}
+
+.menu-item {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+
+.menu-item img {
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.promo-card, .card-promo {
+    animation: slideIn 0.8s ease both;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn-enviar {
+    transition: transform .2s ease, background .3s;
+}
+
+.btn-enviar:hover {
+    transform: scale(1.08);
+    background: #b87a44;
+}
+
+header {
+    animation: fadeDown 1s ease-out;
+}
+
+@keyframes fadeDown {
+    0% { opacity: 0; transform: translateY(-25px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .menu-item, .promo-card, .card-promo {
+        width: 90%;
+    }
+
+    .mySwiper {
+        height: 250px;
+    }
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.social-icons i {
+    font-size: 35px;
+    color: var(--cafe-oscuro);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-icons i:hover {
+    transform: scale(1.2);
+    color: var(--cafe);
+}
